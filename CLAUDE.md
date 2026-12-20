@@ -36,6 +36,6 @@ request only when asked. Pushing to `main` deploys to production.
 ## Docs: read before working on
 
 - Data, state, storage, pages or routes: [docs/architecture.md](docs/architecture.md)
-- CSS, layout or animations: [docs/styling.md](docs/styling.md)
+- Any visual change (CSS, colors, layout, animations, copy): [docs/styling.md](docs/styling.md), which has the palette and the no-slop check
 - `Timeline.tsx` or `utils/timeline.ts`: [docs/timeline.md](docs/timeline.md)
 - Checking a change or taking review screenshots: [docs/testing.md](docs/testing.md)
