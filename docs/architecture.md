@@ -1,0 +1,50 @@
+# Architecture
+
+## Code layout
+
+| Folder            | Contents                                                     |
+| ----------------- | ------------------------------------------------------------ |
+| `src/types/`      | `Task`, `Project`                                            |
+| `src/utils/`      | Pure logic with tests: dates, timeline layout, drag, deps    |
+| `src/storage/`    | localStorage, JSON import/export, validation of unknown data |
+| `src/state/`      | `projectReducer`, `workspaceReducer`, `useHashRoute`         |
+| `src/pages/`      | `HomePage`, `ProjectPage`                                    |
+| `src/components/` | `Timeline`, `TaskList`, `TaskForm`, `Modal`, `ZoomControl`   |
+
+`utils/` and `storage/` never import React. Logic goes there, with a
+`.test.ts` next to it; components stay thin.
+
+## Data rules
+
+- **Dates are `"YYYY-MM-DD"` strings**, never `Date` objects in state or
+  storage. Convert only inside `utils/dates.ts` (`toDate`, `toDateString`).
+  `formatDisplayDate` is for showing dates only.
+- **End dates are exclusive**: Jul 1 → Jul 2 is one day. The form requires
+  end > start. A future "show inclusive" setting may change display only,
+  never stored data.
+- **Ids are strings** from `crypto.randomUUID()`, never names. The sample
+  project uses fixed ids (`task-1`, …).
+- **Reducers are pure.** Anything random or time-based (new ids) is created
+  by the caller and passed in the action (see `copyTask`).
+
+## Storage
+
+- **Never trust stored or imported data.** It goes through `parseProject` /
+  `parseProjectList` in `storage/projectStorage.ts`. New optional fields
+  must load when missing.
+- **Changing the saved format**: bump `CURRENT_VERSION` and convert older
+  versions in `parseProject`. Storage key: `mapplan:projects` (a JSON
+  array). The old `mapplan:project` key is migrated on load.
+
+## Addresses
+
+`#/` is the homepage, `#/p/<id>` a project (`utils/route.ts`). Hash routing
+keeps Vercel config-free; don't add a router library.
+
+## TypeScript and style
+
+- Prettier: no semicolons, double quotes. Type-only imports use
+  `import type` (`verbatimModuleSyntax` is on).
+- React 19 types: use `SubmitEvent` for form submit handlers; `FormEvent`
+  is deprecated.
+- Name things for what they are; comments explain _why_, briefly.
