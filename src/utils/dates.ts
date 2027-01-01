@@ -26,6 +26,11 @@ export function formatDisplayDate(date: string): string {
   return format(toDate(date), "d MMM yyyy")
 }
 
+// A short day label for table headers, like "Mon 21"
+export function formatDayLabel(date: string): string {
+  return format(toDate(date), "EEE d")
+}
+
 export function todayString(): string {
   return toDateString(new Date())
 }

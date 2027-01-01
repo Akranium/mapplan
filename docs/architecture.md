@@ -42,11 +42,11 @@
 ## Addresses
 
 `#/` is the homepage, `#/p/<id>` a project, `#/p/<id>/t/<taskId>` a project
-with that task's form open, `#/tasks` the Tasks page
+with that task's form open, `#/tasks` and `#/tasks/week` the Tasks page
 (`utils/route.ts`). Hash routing keeps Vercel config-free; don't add a router
 library.
 
-The Tasks page's groups come from `utils/tracker.ts`. Status
+The Tasks page's groups and week table come from `utils/tracker.ts`. Status
 is derived from progress and dates (a task ending today is overdue, since
 end dates are exclusive); nothing extra is stored.
 

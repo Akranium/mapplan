@@ -90,6 +90,7 @@ function App() {
     return (
       <TasksPage
         projects={projects}
+        view={route.view}
         onTaskChange={(projectId: string, task: Task) =>
           dispatch({
             type: "updateProject",

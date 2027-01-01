@@ -1,12 +1,30 @@
+import { useState } from "react"
 import AppHeader from "../components/AppHeader"
 import type { Theme } from "../storage/settingsStorage"
 import type { Project, Task } from "../types"
-import { formatDisplayDate, todayString } from "../utils/dates"
-import { HOME_HASH, projectHash } from "../utils/route"
-import { groupTasks, type TaskEntry } from "../utils/tracker"
+import {
+  addDays,
+  formatDayLabel,
+  formatDisplayDate,
+  startOfWeek,
+  todayString,
+} from "../utils/dates"
+import {
+  HOME_HASH,
+  projectHash,
+  tasksHash,
+  type TasksView,
+} from "../utils/route"
+import {
+  getWeekGroups,
+  groupTasks,
+  weekDays,
+  type TaskEntry,
+} from "../utils/tracker"
 
 type TasksPageProps = {
   projects: Project[]
+  view: TasksView
   onTaskChange: (projectId: string, task: Task) => void
   theme: Theme
   onThemeChange: (theme: Theme) => void
@@ -14,9 +32,11 @@ type TasksPageProps = {
 
 const UNTITLED = "Untitled project"
 
-// Every task of every project, grouped by where each task stands
+// Every task of every project: a list grouped by where each task stands,
+// or a table of one week
 function TasksPage({
   projects,
+  view,
   onTaskChange,
   theme,
   onThemeChange,
@@ -32,13 +52,25 @@ function TasksPage({
 
       <div className="tasks-bar">
         <h2>Tasks</h2>
+        <nav className="segmented" aria-label="View">
+          <a href={tasksHash("list")} aria-current={view === "list" && "page"}>
+            List
+          </a>
+          <a href={tasksHash("week")} aria-current={view === "week" && "page"}>
+            Week
+          </a>
+        </nav>
       </div>
 
-      <TaskGroupList
-        projects={projects}
-        today={today}
-        onTaskChange={onTaskChange}
-      />
+      {view === "list" ? (
+        <TaskGroupList
+          projects={projects}
+          today={today}
+          onTaskChange={onTaskChange}
+        />
+      ) : (
+        <WeekTable projects={projects} today={today} />
+      )}
     </>
   )
 }
@@ -174,6 +206,114 @@ function TaskRows({
         )
       })}
     </ul>
+  )
+}
+
+function WeekTable({
+  projects,
+  today,
+}: {
+  projects: Project[]
+  today: string
+}) {
+  const thisMonday = startOfWeek(today)
+  const [monday, setMonday] = useState(thisMonday)
+  const days = weekDays(monday)
+  const groups = getWeekGroups(projects, monday)
+
+  return (
+    <>
+      <div className="week-nav">
+        <button
+          className="icon-button"
+          aria-label="Previous week"
+          onClick={() => setMonday(addDays(monday, -7))}
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" />
+          </svg>
+        </button>
+        <button
+          disabled={monday === thisMonday}
+          onClick={() => setMonday(thisMonday)}
+        >
+          This week
+        </button>
+        <button
+          className="icon-button"
+          aria-label="Next week"
+          onClick={() => setMonday(addDays(monday, 7))}
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M6 3l5 5-5 5" />
+          </svg>
+        </button>
+        <span className="week-label">
+          {formatDisplayDate(days[0])} – {formatDisplayDate(days[6])}
+        </span>
+      </div>
+
+      {groups.length === 0 ? (
+        <p className="empty-message">Nothing planned this week.</p>
+      ) : (
+        // Scrolls sideways on narrow screens; the task column stays put
+        <div className="week-table-wrap">
+          <table className="week-table">
+            <thead>
+              <tr>
+                <th>Task</th>
+                {days.map((day) => (
+                  <th
+                    key={day}
+                    className={day === today ? "is-today" : undefined}
+                  >
+                    {formatDayLabel(day)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {groups.map(({ project, rows }) => (
+              <tbody key={project.id}>
+                <tr className="week-project">
+                  <th colSpan={8} scope="colgroup">
+                    <a
+                      className="week-project-name"
+                      href={projectHash(project.id)}
+                    >
+                      {project.name || UNTITLED}
+                    </a>
+                  </th>
+                </tr>
+                {rows.map(({ task, days: covered }) => (
+                  <tr key={task.id}>
+                    <th scope="row">
+                      <a href={projectHash(project.id, task.id)}>{task.name}</a>
+                    </th>
+                    {covered.map((on, i) => (
+                      <td
+                        key={days[i]}
+                        className={days[i] === today ? "is-today" : undefined}
+                      >
+                        {on && (
+                          <span
+                            className={
+                              task.progress >= 100
+                                ? "week-fill is-done"
+                                : "week-fill"
+                            }
+                            title={`${task.name}, ${task.progress}%`}
+                          />
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+      )}
+    </>
   )
 }
 

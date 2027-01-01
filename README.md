@@ -16,6 +16,7 @@ Plan projects as Gantt charts in your browser. Live at
 - Export a project as a JSON file, and import one as a new project
 - A Tasks page with every task of every project: overdue, this week,
   upcoming and done, with a one-click "Mark done"
+- A weekly table of what runs on which day, across all projects
 - Light and dark mode: follow the system, or pick one
 
 There is no server: all data stays in your browser. Export a JSON backup if

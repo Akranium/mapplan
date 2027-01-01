@@ -206,7 +206,7 @@ input.project-name:focus {
   }
 }
 
-/* Segmented controls (zoom, theme): the selected part raised */
+/* Segmented controls (zoom, theme, list/week): the selected part raised */
 .segmented {
   display: flex;
   gap: 2px;
@@ -216,7 +216,8 @@ input.project-name:focus {
   background: var(--surface);
 }
 
-.segmented button {
+.segmented button,
+.segmented a {
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -224,11 +225,19 @@ input.project-name:focus {
   padding: 0.3rem 0.75rem;
 }
 
-.segmented button:hover {
+.segmented a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.segmented button:hover,
+.segmented a:hover {
   color: var(--text);
 }
 
-.segmented button[aria-pressed="true"] {
+.segmented button[aria-pressed="true"],
+.segmented a[aria-current="page"] {
   background: var(--raised);
   color: var(--text);
   box-shadow:
@@ -803,7 +812,7 @@ svg.timeline-header {
   overflow-y: auto;
 }
 
-/* Tasks page: title row */
+/* Tasks page: title row with the List / Week switch */
 .tasks-bar {
   display: flex;
   flex-wrap: wrap;
@@ -879,7 +888,8 @@ svg.timeline-header {
 /* Task links underline on hover (mouse only: phones keep :hover after a
    tap) */
 @media (hover: hover) {
-  .task-row-main a:hover {
+  .task-row-main a:hover,
+  .week-table a:hover {
     text-decoration: underline;
   }
 }
@@ -908,6 +918,144 @@ svg.timeline-header {
   transform: rotate(45deg);
 }
 
+/* Week view: week switcher, then the table */
+.week-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.week-label {
+  margin-left: 0.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.week-nav svg {
+  stroke-linejoin: round;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.week-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.week-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.week-table th,
+.week-table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.week-table thead th {
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The task column: wider, and fixed in place when the table scrolls */
+.week-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 13rem;
+  background: var(--bg);
+  border-right: 1px solid var(--border-soft);
+}
+
+.week-table thead th:first-child {
+  background: var(--surface);
+}
+
+.week-table tbody th {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.week-table a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* A project's name above its tasks. The row spans the table, so its text
+   is what stays in view when the table scrolls sideways. */
+.week-table .week-project th {
+  position: static;
+  width: auto;
+  border-right: none;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.week-project-name {
+  position: sticky;
+  left: 0.5rem;
+}
+
+.week-table tbody:last-child tr:last-child > * {
+  border-bottom: none;
+}
+
+/* Today's column */
+.week-table thead th.is-today {
+  color: var(--accent);
+}
+
+.week-table td.is-today {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+/* A day the task runs: a bar that joins up with the next day's */
+.week-table td:has(.week-fill) {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.week-fill {
+  display: block;
+  height: 0.9rem;
+  background: var(--bar-progress);
+}
+
+.week-fill.is-done {
+  background: var(--done);
+}
+
+/* Round the ends of each run of days */
+.week-table td:not(:has(.week-fill)) + td .week-fill,
+.week-table th + td .week-fill {
+  margin-left: 0.25rem;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.week-table td:has(.week-fill):not(:has(+ td .week-fill)) .week-fill {
+  margin-right: 0.25rem;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
 /* Phones and narrow windows */
 @media (max-width: 640px) {
   /* Name and details on top; progress and Mark done share the row below */
@@ -918,6 +1066,10 @@ svg.timeline-header {
 
   .task-row-main {
     grid-column: 1 / -1;
+  }
+
+  .week-table th:first-child {
+    width: 8rem;
   }
 
   .brand {

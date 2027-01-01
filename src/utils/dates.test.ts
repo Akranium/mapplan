@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { Task } from "../types"
 import {
+  formatDayLabel,
   startOfWeek,
   addDays,
   daysBetween,
@@ -101,5 +102,11 @@ describe("startOfWeek", () => {
 
   it("crosses a month and a year", () => {
     expect(startOfWeek("2027-01-01")).toBe("2026-12-28")
+  })
+})
+
+describe("formatDayLabel", () => {
+  it("shows the weekday and day of the month", () => {
+    expect(formatDayLabel("2026-12-25")).toBe("Fri 25")
   })
 })
