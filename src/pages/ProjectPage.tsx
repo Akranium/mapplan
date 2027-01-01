@@ -1,4 +1,5 @@
 import { useState } from "react"
+import AppHeader from "../components/AppHeader"
 import TaskList from "../components/TaskList"
 import TaskForm from "../components/TaskForm"
 import Timeline from "../components/Timeline"
@@ -6,6 +7,7 @@ import ZoomControl from "../components/ZoomControl"
 import Modal from "../components/Modal"
 import type { ProjectAction } from "../state/projectReducer"
 import { exportProject } from "../storage/fileTransfer"
+import type { Theme } from "../storage/settingsStorage"
 import type { Project } from "../types"
 import { HOME_HASH } from "../utils/route"
 import type { Zoom } from "../utils/timeline"
@@ -13,12 +15,19 @@ import type { Zoom } from "../utils/timeline"
 type ProjectPageProps = {
   project: Project
   dispatch: (action: ProjectAction) => void
+  theme: Theme
+  onThemeChange: (theme: Theme) => void
 }
 
 // Which pop-up form is open, if any
 type FormState = { mode: "add" } | { mode: "edit"; taskId: string } | null
 
-function ProjectPage({ project, dispatch }: ProjectPageProps) {
+function ProjectPage({
+  project,
+  dispatch,
+  theme,
+  onThemeChange,
+}: ProjectPageProps) {
   const [form, setForm] = useState<FormState>(null)
   const [zoom, setZoom] = useState<Zoom>("week")
 
@@ -38,17 +47,12 @@ function ProjectPage({ project, dispatch }: ProjectPageProps) {
 
   return (
     <>
-      <header className="app-header">
-        <h1 className="brand">
-          <a href={HOME_HASH}>Mapplan</a>
-        </h1>
-        <div className="toolbar">
-          <a className="button ghost" href={HOME_HASH}>
-            ← All projects
-          </a>
-          <button onClick={() => exportProject(project)}>Export JSON</button>
-        </div>
-      </header>
+      <AppHeader theme={theme} onThemeChange={onThemeChange}>
+        <a className="button ghost" href={HOME_HASH}>
+          ← All projects
+        </a>
+        <button onClick={() => exportProject(project)}>Export JSON</button>
+      </AppHeader>
 
       <div className="project-bar">
         {/* The pencil shows that the name can be edited */}

@@ -1,24 +1,34 @@
 import { useRef, useState, type ChangeEvent, type SubmitEvent } from "react"
+import AppHeader from "../components/AppHeader"
 import Modal from "../components/Modal"
 import { importProject } from "../storage/fileTransfer"
 import { CURRENT_VERSION } from "../storage/projectStorage"
+import type { Theme } from "../storage/settingsStorage"
 import type { Project } from "../types"
 import {
   formatDisplayDate,
   getProjectRange,
   projectProgress,
 } from "../utils/dates"
-import { HOME_HASH, projectHash } from "../utils/route"
+import { projectHash } from "../utils/route"
 
 type HomePageProps = {
   projects: Project[]
   onAdd: (project: Project) => void
   onDelete: (id: string) => void
+  theme: Theme
+  onThemeChange: (theme: Theme) => void
 }
 
 const DEFAULT_NAME = "Untitled project"
 
-function HomePage({ projects, onAdd, onDelete }: HomePageProps) {
+function HomePage({
+  projects,
+  onAdd,
+  onDelete,
+  theme,
+  onThemeChange,
+}: HomePageProps) {
   const [creating, setCreating] = useState(false)
   // The real file input is hidden; the Import button clicks it for us
   const fileInput = useRef<HTMLInputElement>(null)
@@ -63,23 +73,16 @@ function HomePage({ projects, onAdd, onDelete }: HomePageProps) {
 
   return (
     <>
-      <header className="app-header">
-        <h1 className="brand">
-          <a href={HOME_HASH}>Mapplan</a>
-        </h1>
-        <div className="toolbar">
-          <button onClick={() => fileInput.current?.click()}>
-            Import JSON
-          </button>
-          <input
-            ref={fileInput}
-            type="file"
-            accept=".json,application/json"
-            hidden
-            onChange={handleFile}
-          />
-        </div>
-      </header>
+      <AppHeader theme={theme} onThemeChange={onThemeChange}>
+        <button onClick={() => fileInput.current?.click()}>Import JSON</button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={handleFile}
+        />
+      </AppHeader>
 
       <div className="home-bar">
         <h2>

@@ -9,7 +9,7 @@
 | `src/storage/`    | localStorage, JSON import/export, validation of unknown data |
 | `src/state/`      | `projectReducer`, `workspaceReducer`, `useHashRoute`         |
 | `src/pages/`      | `HomePage`, `ProjectPage`                                    |
-| `src/components/` | `Timeline`, `TaskList`, `TaskForm`, `Modal`, `ZoomControl`   |
+| `src/components/` | `Timeline`, `TaskList`, `TaskForm`, `Modal`, `AppHeader`, …  |
 
 `utils/` and `storage/` never import React. Logic goes there, with a
 `.test.ts` next to it; components stay thin.
@@ -35,6 +35,9 @@
 - **Changing the saved format**: bump `CURRENT_VERSION` and convert older
   versions in `parseProject`. Storage key: `mapplan:projects` (a JSON
   array). The old `mapplan:project` key is migrated on load.
+- **Settings** (the theme) live in `mapplan:settings`, checked by
+  `parseSettings` in `storage/settingsStorage.ts`. `index.html` reads the
+  same key to apply the theme before the first paint; keep the two in step.
 
 ## Addresses
 

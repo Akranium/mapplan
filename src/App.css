@@ -206,8 +206,8 @@ input.project-name:focus {
   }
 }
 
-/* Day / Week / Month: a segmented control, the selected part raised */
-.zoom-control {
+/* Segmented controls (zoom, theme): the selected part raised */
+.segmented {
   display: flex;
   gap: 2px;
   padding: 2px;
@@ -216,7 +216,7 @@ input.project-name:focus {
   background: var(--surface);
 }
 
-.zoom-control button {
+.segmented button {
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -224,11 +224,11 @@ input.project-name:focus {
   padding: 0.3rem 0.75rem;
 }
 
-.zoom-control button:hover {
+.segmented button:hover {
   color: var(--text);
 }
 
-.zoom-control button[aria-pressed="true"] {
+.segmented button[aria-pressed="true"] {
   background: var(--raised);
   color: var(--text);
   box-shadow:

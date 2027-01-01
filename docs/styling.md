@@ -2,9 +2,11 @@
 
 ## Color palette
 
-All colors are CSS variables in `src/index.css`: a `:root` block for light
-mode, and a `prefers-color-scheme: dark` block that overrides them. Use the
-variables; when adding a color, add it to both blocks and to this table.
+All colors are CSS variables in `src/index.css`, each written as
+`light-dark(light, dark)`. The browser picks the side that matches
+`color-scheme`, which follows the system unless the theme switch sets
+`data-theme` on `<html>`. Use the variables; when adding a color, give it
+both values and add it to this table.
 
 | Variable                 | Light     | Dark      | Used for                                  |
 | ------------------------ | --------- | --------- | ----------------------------------------- |
@@ -36,8 +38,10 @@ variable instead of a new color.
 
 ## Rules
 
-- Colors are CSS variables in `src/index.css`, with a dark-mode block.
-  Add new colors there for both themes; don't hard-code them in components.
+- Colors are CSS variables in `src/index.css`, each with a light and a dark
+  value (`light-dark()`). Add new colors there for both themes; don't
+  hard-code them in components, and don't test `prefers-color-scheme`
+  directly, since the theme switch can override it.
 - Hover-only effects go inside `@media (hover: hover)`: phones keep `:hover`
   on the last tapped element.
 - Animations stay short (≤ 300 ms). `prefers-reduced-motion` is handled

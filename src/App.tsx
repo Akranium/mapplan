@@ -1,11 +1,16 @@
 import "./App.css"
-import { useEffect, useReducer } from "react"
+import { useEffect, useReducer, useState } from "react"
 import { sampleProject } from "./data/sampleProject"
 import HomePage from "./pages/HomePage"
 import ProjectPage from "./pages/ProjectPage"
 import { useHashRoute } from "./state/useHashRoute"
 import workspaceReducer from "./state/workspaceReducer"
 import { loadProjects, saveProjects } from "./storage/projectStorage"
+import {
+  loadSettings,
+  saveSettings,
+  type Theme,
+} from "./storage/settingsStorage"
 import { HOME_HASH } from "./utils/route"
 
 function App() {
@@ -16,6 +21,7 @@ function App() {
     [sampleProject],
     (fallback) => loadProjects() ?? fallback,
   )
+  const [settings, setSettings] = useState(() => loadSettings())
   const route = useHashRoute()
   const project =
     route.page === "project"
@@ -26,6 +32,20 @@ function App() {
   useEffect(() => {
     saveProjects(projects)
   }, [projects])
+
+  // The theme: "system" leaves it to the browser (see index.css). index.html
+  // applies the saved choice before the first paint; this keeps it in step.
+  const theme = settings.theme
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === "system") delete root.dataset.theme
+    else root.dataset.theme = theme
+    saveSettings({ theme })
+  }, [theme])
+  const themeProps = {
+    theme,
+    onThemeChange: (next: Theme) => setSettings({ ...settings, theme: next }),
+  }
 
   // An address for a project that doesn't exist (deleted, or a typo):
   // go to the homepage. replace() keeps it out of the back-button history.
@@ -54,6 +74,7 @@ function App() {
         dispatch={(action) =>
           dispatch({ type: "updateProject", id: project.id, action })
         }
+        {...themeProps}
       />
     )
   }
@@ -65,6 +86,7 @@ function App() {
         dispatch({ type: "addProject", project: newProject })
       }
       onDelete={(id) => dispatch({ type: "removeProject", id })}
+      {...themeProps}
     />
   )
 }

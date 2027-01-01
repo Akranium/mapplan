@@ -13,7 +13,7 @@ const LABELS: Record<Zoom, string> = {
 
 function ZoomControl({ zoom, onChange }: ZoomControlProps) {
   return (
-    <div className="zoom-control" role="group" aria-label="Zoom">
+    <div className="segmented" role="group" aria-label="Zoom">
       {ZOOM_LEVELS.map((level) => (
         <button
           key={level}

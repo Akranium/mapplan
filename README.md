@@ -14,7 +14,7 @@ Plan projects as Gantt charts in your browser. Live at
 - Task dependencies shown as arrows (red when a task starts too early)
 - Saved automatically in your browser (localStorage)
 - Export a project as a JSON file, and import one as a new project
-- Light and dark mode, following your system setting
+- Light and dark mode: follow the system, or pick one
 
 There is no server: all data stays in your browser. Export a JSON backup if
 you clear your browser data or switch devices.
@@ -37,15 +37,15 @@ npm run format       # format with Prettier
 
 ## Project structure
 
-| Folder            | Contents                                            |
-| ----------------- | --------------------------------------------------- |
-| `src/types/`      | Data types (`Project`, `Task`)                      |
-| `src/pages/`      | The homepage and the project page                   |
-| `src/state/`      | Reducers (all projects, one project), address hook  |
-| `src/storage/`    | localStorage saving, JSON import/export, validation |
-| `src/utils/`      | Pure, tested logic: dates, timeline, deps, routes   |
-| `src/components/` | React components                                    |
-| `src/data/`       | Sample project shown on first visit                 |
+| Folder            | Contents                                           |
+| ----------------- | -------------------------------------------------- |
+| `src/types/`      | Data types (`Project`, `Task`)                     |
+| `src/pages/`      | The homepage and the project page                  |
+| `src/state/`      | Reducers (all projects, one project), address hook |
+| `src/storage/`    | Saving projects and settings, JSON import/export   |
+| `src/utils/`      | Pure, tested logic: dates, timeline, tasks, routes |
+| `src/components/` | React components                                   |
+| `src/data/`       | Sample project shown on first visit                |
 
 Each page has its own address: the homepage is `#/` and a project is
 `#/p/<id>`. Using the part after `#` needs no server setup, and the browser's

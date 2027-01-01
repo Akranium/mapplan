@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mapplan</title>
+    <!-- Apply the saved theme before the page first draws, so it doesn't
+         flash the system theme first. Same key and values as
+         src/storage/settingsStorage.ts; anything else leaves the system
+         theme. -->
+    <script>
+      try {
+        var theme = JSON.parse(localStorage.getItem("mapplan:settings")).theme
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.theme = theme
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
