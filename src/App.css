@@ -164,6 +164,7 @@
 }
 
 input.project-name {
+  text-overflow: ellipsis; /* long names, while not being edited */
   font-size: 1.25rem;
   font-weight: 600;
   border-color: transparent;
@@ -240,7 +241,7 @@ input.project-name:focus {
 .task-table-wrap {
   border: 1px solid var(--border);
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto; /* in medium windows; phones get cards instead */
   margin-bottom: 1.5rem;
 }
 
@@ -271,7 +272,15 @@ input.project-name:focus {
 }
 
 .task-table td:first-child {
+  min-width: 10rem;
   font-weight: 500;
+}
+
+/* Names wrap anywhere, even inside one very long word, so they can't push
+   the table or the pop-up wider than the screen */
+.task-table td:first-child,
+.task-form label.chip-option {
+  overflow-wrap: anywhere;
 }
 
 @media (hover: hover) {
@@ -347,7 +356,11 @@ input.project-name:focus {
   gap: 0.25rem;
 }
 
+/* One line each: a long name ends in "…" (the full one is its tooltip) */
 .chip {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   background: var(--surface);
@@ -458,6 +471,7 @@ button.icon-button {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  min-width: 0; /* fieldsets refuse to shrink otherwise */
   margin: 0;
   padding: 0;
   border: none;
@@ -478,7 +492,7 @@ button.icon-button {
   gap: 0.35rem;
   padding: 0.25rem 0.7rem 0.25rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 1rem;
   color: var(--text);
   font-weight: 500;
   cursor: pointer;
@@ -572,8 +586,9 @@ svg.timeline-header {
 
 .timeline-label {
   font-weight: 500;
-  display: flex;
-  align-items: center;
+  /* Centers the name vertically. Not flex: text-overflow has no effect on
+     text directly inside a flex box, so long names would be cut mid-letter. */
+  align-content: center;
   padding: 0 0.75rem;
   border-bottom: 1px solid var(--border-soft);
   overflow: hidden;
@@ -867,13 +882,13 @@ svg.timeline-header {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow-wrap: anywhere; /* long task and project names */
 }
 
 .task-row-main a {
   color: inherit;
   font-weight: 500;
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
 .task-row-main .muted {

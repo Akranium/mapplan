@@ -122,7 +122,7 @@ function DependencyChips({ task, tasks }: { task: Task; tasks: Task[] }) {
   return (
     <span className="chips">
       {names.map((name, i) => (
-        <span key={i} className="chip">
+        <span key={i} className="chip" title={name}>
           {name}
         </span>
       ))}
