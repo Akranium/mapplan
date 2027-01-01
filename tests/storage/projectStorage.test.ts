@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
-import { sampleProject } from "../data/sampleProject"
+import { sampleProject } from "../../data/sampleProject"
 import {
   loadProjects,
   parseProject,
   parseProjectList,
   saveProjects,
-} from "./projectStorage"
+} from "../../src/storage/projectStorage"
 
 describe("parseProject", () => {
   it("accepts a project that went through JSON", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { Project, Task } from "../types"
-import { groupTasks } from "./tracker"
+import type { Project, Task } from "../../src/types"
+import { groupTasks } from "../../src/utils/tracker"
 
 function task(
   id: string,

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "check": "node scripts/check.mjs"
   },
   "dependencies": {
     "date-fns": "^4.4.0",

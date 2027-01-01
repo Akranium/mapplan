@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
-import type { WeekEntry } from "../types"
-import { dayOfWeek, formatTimes, groupByDay, validateWeekEntry } from "./week"
+import type { WeekEntry } from "../../src/types"
+import {
+  dayOfWeek,
+  formatTimes,
+  groupByDay,
+  validateWeekEntry,
+} from "../../src/utils/week"
 
 const entry = (changes: Partial<WeekEntry> = {}): WeekEntry => ({
   id: "e",

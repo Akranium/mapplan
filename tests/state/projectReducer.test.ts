@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { Project, Task } from "../types"
-import projectReducer from "./projectReducer"
+import type { Project, Task } from "../../src/types"
+import projectReducer from "../../src/state/projectReducer"
 
 const taskA: Task = {
   id: "a",

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest"
-import { parseRoute, projectHash, TASKS_HASH, WEEK_HASH } from "./route"
+import {
+  parseRoute,
+  projectHash,
+  TASKS_HASH,
+  WEEK_HASH,
+} from "../../src/utils/route"
 
 describe("parseRoute", () => {
   it("reads the homepage", () => {

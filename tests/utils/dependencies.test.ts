@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest"
-import type { Task } from "../types"
+import type { Task } from "../../src/types"
 import {
   canDependOn,
   dependsOn,
   hasCycle,
   isDependencyBroken,
-} from "./dependencies"
+} from "../../src/utils/dependencies"
 
 function makeTask(id: string, dependencyIds: string[] = []): Task {
   return {

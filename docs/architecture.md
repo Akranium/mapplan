@@ -11,8 +11,13 @@
 | `src/pages/`      | `HomePage`, `ProjectPage`, `TasksPage`, `WeekPage`                  |
 | `src/components/` | `Timeline`, `TaskList`, `TaskForm`, `Modal`, `AppHeader`, …         |
 
+Outside `src/`: `data/` holds the sample project, `tests/` the unit tests
+(mirroring the folders of `src/`), `scripts/` developer scripts, and
+`public/` files served as they are. `index.html` stays at the top level,
+where Vite expects it.
+
 `utils/` and `storage/` never import React. Logic goes there, with a
-`.test.ts` next to it; components stay thin.
+`.test.ts` in the matching `tests/` folder; components stay thin.
 
 ## Data rules
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Task } from "../types"
+import type { Task } from "../../src/types"
 import {
   startOfWeek,
   addDays,
@@ -8,7 +8,7 @@ import {
   getProjectRange,
   projectProgress,
   taskDuration,
-} from "./dates"
+} from "../../src/utils/dates"
 
 function makeTask(startDate: string, endDate: string): Task {
   return { id: startDate, name: "T", startDate, endDate, progress: 0 }

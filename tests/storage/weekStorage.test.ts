@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
-import type { WeekEntry } from "../types"
-import { loadWeek, parseWeek, saveWeek, WEEK_KEY } from "./weekStorage"
+import type { WeekEntry } from "../../src/types"
+import {
+  loadWeek,
+  parseWeek,
+  saveWeek,
+  WEEK_KEY,
+} from "../../src/storage/weekStorage"
 
 const gym: WeekEntry = {
   id: "gym",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { WeekEntry } from "../types"
-import weekReducer from "./weekReducer"
+import type { WeekEntry } from "../../src/types"
+import weekReducer from "../../src/state/weekReducer"
 
 const gym: WeekEntry = { id: "gym", name: "Gym", day: 0 }
 const read: WeekEntry = { id: "read", name: "Read", day: 1 }

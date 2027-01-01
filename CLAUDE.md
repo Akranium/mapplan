@@ -20,9 +20,18 @@ https://mapplan.vercel.app (GitHub: Akranium/mapplan).
 **Never merge into `main`, and don't ask or suggest merging.** Open a pull
 request only when asked. Pushing to `main` deploys to production.
 
+## Folders
+
+- `src/`: the app's code
+- `tests/`: unit tests, in the same folders as `src/`
+- `data/`: the sample project
+- `public/`: files served as they are
+- `scripts/`: developer scripts
+- `docs/`: notes for working on the code (index below)
+
 ## Before every commit
 
-`npm run format`, `npm test -- --run`, `npm run build`, `npm run lint`.
+`npm run format`, then `npm run check` (formatting, tests, lint, build).
 `npm run dev` doesn't check types: only the editor and `build` do.
 
 ## Always
@@ -30,8 +39,10 @@ request only when asked. Pushing to `main` deploys to production.
 - Dates are `"YYYY-MM-DD"` strings; **end dates are exclusive**.
 - Ids are strings from `crypto.randomUUID()`, never names.
 - Reducers are pure: the caller creates ids and passes them in.
-- Stored and imported data always goes through `parseProject`.
-- `utils/` and `storage/` never import React; logic there has tests.
+- Stored and imported data is always checked first: `parseProject`,
+  `parseWeek` or `parseSettings`.
+- `src/utils/` and `src/storage/` never import React; new logic there gets a
+  `.test.ts` in the matching `tests/` folder.
 
 ## Docs: read before working on
 

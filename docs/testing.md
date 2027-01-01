@@ -8,10 +8,12 @@ npm test              # Vitest in watch mode; `npm test -- --run` runs once
 npm run build         # tsc + vite build: the type check
 npm run lint          # ESLint
 npm run format        # Prettier (format:check to only check)
+npm run check         # all of the above checks, once (scripts/check.mjs)
 ```
 
-Before every commit: `npm run format`, `npm test -- --run`, `npm run build`,
-`npm run lint`. The dev server strips types without checking them, so a
+Before every commit: `npm run format`, then `npm run check`. Unit tests live
+in `tests/`, in the same folders as the code they test: `src/utils/dates.ts`
+is tested by `tests/utils/dates.test.ts`. The dev server strips types without checking them, so a
 type error only shows up in the editor, in `build`, and as a failed Vercel
 deploy.
 

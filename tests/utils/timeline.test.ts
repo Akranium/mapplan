@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import type { Task } from "../types"
+import type { Task } from "../../src/types"
 import {
   applyDrag,
   applyProgressDrag,
@@ -8,7 +8,7 @@ import {
   getTimelineScale,
   labelFits,
   roundedPath,
-} from "./timeline"
+} from "../../src/utils/timeline"
 
 const task: Task = {
   id: "t",

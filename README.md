@@ -37,6 +37,7 @@ npm test             # run unit tests (Vitest)
 npm run build        # type-check and build for production
 npm run lint         # ESLint
 npm run format       # format with Prettier
+npm run check        # formatting, tests, lint and build in one go
 ```
 
 ## Project structure
@@ -49,7 +50,11 @@ npm run format       # format with Prettier
 | `src/storage/`    | Saving projects and settings, JSON import/export   |
 | `src/utils/`      | Pure, tested logic: dates, timeline, tasks, routes |
 | `src/components/` | React components                                   |
-| `src/data/`       | Sample project shown on first visit                |
+| `data/`           | Sample project shown on first visit                |
+| `tests/`          | Unit tests, in the same folders as `src/`          |
+| `scripts/`        | Developer scripts (`npm run check`)                |
+| `public/`         | Files served as they are (the tab icon)            |
+| `docs/`           | Notes for working on the code                      |
 
 Each page has its own address: the homepage is `#/` and a project is
 `#/p/<id>`. Using the part after `#` needs no server setup, and the browser's

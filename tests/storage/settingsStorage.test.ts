@@ -5,7 +5,7 @@ import {
   loadSettings,
   parseSettings,
   saveSettings,
-} from "./settingsStorage"
+} from "../../src/storage/settingsStorage"
 
 function fakeStorage(initial: Record<string, string> = {}) {
   const data = { ...initial }

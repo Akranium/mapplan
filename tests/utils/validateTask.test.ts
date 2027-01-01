@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import type { Task } from "../types"
-import { isValidDateString, validateTask } from "./validateTask"
+import type { Task } from "../../src/types"
+import { isValidDateString, validateTask } from "../../src/utils/validateTask"
 
 const validTask: Task = {
   id: "t1",

@@ -1,6 +1,6 @@
 import "./App.css"
 import { useEffect, useReducer, useState } from "react"
-import { sampleProject } from "./data/sampleProject"
+import { sampleProject } from "../data/sampleProject"
 import HomePage from "./pages/HomePage"
 import ProjectPage from "./pages/ProjectPage"
 import TasksPage from "./pages/TasksPage"

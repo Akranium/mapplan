@@ -1,4 +1,4 @@
-import type { Project } from "../types"
+import type { Project } from "../src/types"
 
 export const sampleProject: Project = {
   id: "sample-project-1",
