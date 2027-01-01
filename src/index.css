@@ -79,6 +79,7 @@ h3 {
 }
 
 button,
+select,
 input {
   font: inherit;
   color: inherit;
@@ -120,6 +121,7 @@ button:active:not(:disabled) {
   transform: scale(0.97);
 }
 
+select,
 input:not([type="checkbox"]) {
   transition:
     border-color 150ms ease,
@@ -148,6 +150,7 @@ button svg {
   stroke-linecap: round;
 }
 
+select,
 input:not([type="checkbox"]) {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--border);
@@ -163,6 +166,7 @@ input:not([type="checkbox"]) {
 /* Inputs keep a usable height even when empty. Without this, an empty
    date input on iPhone collapses (it shows no "mm/dd/yyyy" text), which
    makes it nearly impossible to tap. */
+select,
 input:not([type="checkbox"]) {
   min-height: 2.25rem;
 }
@@ -171,6 +175,7 @@ input:not([type="checkbox"]) {
    the native date-field styling, which ignores width and centers the text.
    Tapping still opens the iOS date picker. */
 @supports (-webkit-touch-callout: none) {
+  input[type="time"],
   input[type="date"] {
     -webkit-appearance: none;
     appearance: none;
@@ -180,6 +185,7 @@ input:not([type="checkbox"]) {
     text-align: left;
   }
 
+  input[type="time"]::-webkit-date-and-time-value,
   input[type="date"]::-webkit-date-and-time-value {
     text-align: left;
   }

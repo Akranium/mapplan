@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { Project, Task } from "../types"
-import { getWeekGroups, groupTasks, weekDays } from "./tracker"
+import { groupTasks } from "./tracker"
 
 function task(
   id: string,
@@ -68,64 +68,5 @@ describe("groupTasks", () => {
       upcoming: [],
       done: [],
     })
-  })
-})
-
-describe("weekDays", () => {
-  it("lists Monday to Sunday, across a year end", () => {
-    expect(weekDays("2026-12-28")).toEqual([
-      "2026-12-28",
-      "2026-12-29",
-      "2026-12-30",
-      "2026-12-31",
-      "2027-01-01",
-      "2027-01-02",
-      "2027-01-03",
-    ])
-  })
-})
-
-describe("getWeekGroups", () => {
-  const MONDAY = "2026-12-21"
-
-  it("marks the days each task covers", () => {
-    const p = project("p", [task("t", "2026-12-23", "2026-12-25")]) // Wed, Thu
-    const [group] = getWeekGroups([p], MONDAY)
-    expect(group.rows[0].days).toEqual([
-      false,
-      false,
-      true,
-      true,
-      false,
-      false,
-      false,
-    ])
-  })
-
-  it("includes tasks that start before or end after the week", () => {
-    const p = project("p", [task("long", "2026-12-01", "2027-02-01")])
-    const [group] = getWeekGroups([p], MONDAY)
-    expect(group.rows[0].days.every(Boolean)).toBe(true)
-  })
-
-  it("leaves out tasks and projects outside the week", () => {
-    const busy = project("busy", [
-      task("before", "2026-12-14", "2026-12-21"), // ends as the week starts
-      task("in", "2026-12-21", "2026-12-22"),
-      task("after", "2026-12-28", "2026-12-30"),
-    ])
-    const idle = project("idle", [task("x", "2027-03-01", "2027-03-02")])
-    const groups = getWeekGroups([busy, idle], MONDAY)
-    expect(groups).toHaveLength(1)
-    expect(groups[0].rows.map((r) => r.task.id)).toEqual(["in"])
-  })
-
-  it("sorts rows by start date", () => {
-    const p = project("p", [
-      task("second", "2026-12-24", "2026-12-25"),
-      task("first", "2026-12-21", "2026-12-22"),
-    ])
-    const [group] = getWeekGroups([p], MONDAY)
-    expect(group.rows.map((r) => r.task.id)).toEqual(["first", "second"])
   })
 })

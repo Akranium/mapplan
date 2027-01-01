@@ -4,7 +4,9 @@ import { sampleProject } from "./data/sampleProject"
 import HomePage from "./pages/HomePage"
 import ProjectPage from "./pages/ProjectPage"
 import TasksPage from "./pages/TasksPage"
+import WeekPage from "./pages/WeekPage"
 import { useHashRoute } from "./state/useHashRoute"
+import weekReducer from "./state/weekReducer"
 import workspaceReducer from "./state/workspaceReducer"
 import { loadProjects, saveProjects } from "./storage/projectStorage"
 import {
@@ -12,6 +14,7 @@ import {
   saveSettings,
   type Theme,
 } from "./storage/settingsStorage"
+import { loadWeek, saveWeek } from "./storage/weekStorage"
 import type { Task } from "./types"
 import { HOME_HASH } from "./utils/route"
 
@@ -23,6 +26,7 @@ function App() {
     [sampleProject],
     (fallback) => loadProjects() ?? fallback,
   )
+  const [week, dispatchWeek] = useReducer(weekReducer, [], () => loadWeek())
   const [settings, setSettings] = useState(() => loadSettings())
   const route = useHashRoute()
   const project =
@@ -34,6 +38,9 @@ function App() {
   useEffect(() => {
     saveProjects(projects)
   }, [projects])
+  useEffect(() => {
+    saveWeek(week)
+  }, [week])
 
   // The theme: "system" leaves it to the browser (see index.css). index.html
   // applies the saved choice before the first paint; this keeps it in step.
@@ -61,7 +68,9 @@ function App() {
     ? `${project.name || "Untitled"} – Mapplan`
     : route.page === "tasks"
       ? "Tasks – Mapplan"
-      : "Mapplan"
+      : route.page === "week"
+        ? "Weekly program – Mapplan"
+        : "Mapplan"
   useEffect(() => {
     document.title = title
   }, [title])
@@ -90,7 +99,6 @@ function App() {
     return (
       <TasksPage
         projects={projects}
-        view={route.view}
         onTaskChange={(projectId: string, task: Task) =>
           dispatch({
             type: "updateProject",
@@ -101,6 +109,10 @@ function App() {
         {...themeProps}
       />
     )
+  }
+
+  if (route.page === "week") {
+    return <WeekPage entries={week} dispatch={dispatchWeek} {...themeProps} />
   }
 
   return (

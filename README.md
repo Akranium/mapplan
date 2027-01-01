@@ -16,7 +16,8 @@ Plan projects as Gantt charts in your browser. Live at
 - Export a project as a JSON file, and import one as a new project
 - A Tasks page with every task of every project: overdue, this week,
   upcoming and done, with a one-click "Mark done"
-- A weekly table of what runs on which day, across all projects
+- A weekly program: a repeating Monday to Sunday plan with its own entries,
+  separate from the projects
 - Light and dark mode: follow the system, or pick one
 
 There is no server: all data stays in your browser. Export a JSON backup if
@@ -42,8 +43,8 @@ npm run format       # format with Prettier
 
 | Folder            | Contents                                           |
 | ----------------- | -------------------------------------------------- |
-| `src/types/`      | Data types (`Project`, `Task`)                     |
-| `src/pages/`      | The homepage, the project page and the Tasks page  |
+| `src/types/`      | Data types (`Project`, `Task`, `WeekEntry`)        |
+| `src/pages/`      | The homepage, project, Tasks and Week pages        |
 | `src/state/`      | Reducers (all projects, one project), address hook |
 | `src/storage/`    | Saving projects and settings, JSON import/export   |
 | `src/utils/`      | Pure, tested logic: dates, timeline, tasks, routes |

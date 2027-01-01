@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { parseRoute, projectHash, tasksHash } from "./route"
+import { parseRoute, projectHash, TASKS_HASH, WEEK_HASH } from "./route"
 
 describe("parseRoute", () => {
   it("reads the homepage", () => {
@@ -22,14 +22,9 @@ describe("parseRoute", () => {
     })
   })
 
-  it("reads the tasks page and its views", () => {
-    expect(parseRoute("#/tasks")).toEqual({ page: "tasks", view: "list" })
-    expect(parseRoute("#/tasks/week")).toEqual({ page: "tasks", view: "week" })
-    expect(parseRoute(tasksHash())).toEqual({ page: "tasks", view: "list" })
-    expect(parseRoute(tasksHash("week"))).toEqual({
-      page: "tasks",
-      view: "week",
-    })
+  it("reads the tasks page and the weekly program", () => {
+    expect(parseRoute(TASKS_HASH)).toEqual({ page: "tasks" })
+    expect(parseRoute(WEEK_HASH)).toEqual({ page: "week" })
   })
 
   it("goes home for addresses it doesn't know", () => {

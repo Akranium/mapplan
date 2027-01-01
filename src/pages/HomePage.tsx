@@ -10,7 +10,7 @@ import {
   getProjectRange,
   projectProgress,
 } from "../utils/dates"
-import { projectHash, tasksHash } from "../utils/route"
+import { projectHash, TASKS_HASH, WEEK_HASH } from "../utils/route"
 
 type HomePageProps = {
   projects: Project[]
@@ -74,8 +74,11 @@ function HomePage({
   return (
     <>
       <AppHeader theme={theme} onThemeChange={onThemeChange}>
-        <a className="button" href={tasksHash()}>
+        <a className="button" href={TASKS_HASH}>
           Tasks
+        </a>
+        <a className="button" href={WEEK_HASH}>
+          Week
         </a>
         <button onClick={() => fileInput.current?.click()}>Import JSON</button>
         <input

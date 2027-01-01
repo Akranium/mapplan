@@ -2,14 +2,14 @@
 
 ## Code layout
 
-| Folder            | Contents                                                     |
-| ----------------- | ------------------------------------------------------------ |
-| `src/types/`      | `Task`, `Project`                                            |
-| `src/utils/`      | Pure logic with tests: dates, timeline layout, drag, deps    |
-| `src/storage/`    | localStorage, JSON import/export, validation of unknown data |
-| `src/state/`      | `projectReducer`, `workspaceReducer`, `useHashRoute`         |
-| `src/pages/`      | `HomePage`, `ProjectPage`, `TasksPage`                       |
-| `src/components/` | `Timeline`, `TaskList`, `TaskForm`, `Modal`, `AppHeader`, …  |
+| Folder            | Contents                                                            |
+| ----------------- | ------------------------------------------------------------------- |
+| `src/types/`      | `Task`, `Project`                                                   |
+| `src/utils/`      | Pure logic with tests: dates, timeline layout, drag, deps           |
+| `src/storage/`    | localStorage, JSON import/export, validation of unknown data        |
+| `src/state/`      | `projectReducer`, `workspaceReducer`, `weekReducer`, `useHashRoute` |
+| `src/pages/`      | `HomePage`, `ProjectPage`, `TasksPage`, `WeekPage`                  |
+| `src/components/` | `Timeline`, `TaskList`, `TaskForm`, `Modal`, `AppHeader`, …         |
 
 `utils/` and `storage/` never import React. Logic goes there, with a
 `.test.ts` next to it; components stay thin.
@@ -38,15 +38,19 @@
 - **Settings** (the theme) live in `mapplan:settings`, checked by
   `parseSettings` in `storage/settingsStorage.ts`. `index.html` reads the
   same key to apply the theme before the first paint; keep the two in step.
+- **The weekly program** lives in `mapplan:week` as `{ version, entries }`,
+  checked by `parseWeek` in `storage/weekStorage.ts`. It is one repeating
+  week, deliberately separate from projects: don't mix its entries into
+  timelines or the Tasks page.
 
 ## Addresses
 
 `#/` is the homepage, `#/p/<id>` a project, `#/p/<id>/t/<taskId>` a project
-with that task's form open, `#/tasks` and `#/tasks/week` the Tasks page
-(`utils/route.ts`). Hash routing keeps Vercel config-free; don't add a router
+with that task's form open, `#/tasks` the Tasks page,
+`#/week` the weekly program (`utils/route.ts`). Hash routing keeps Vercel config-free; don't add a router
 library.
 
-The Tasks page's groups and week table come from `utils/tracker.ts`. Status
+The Tasks page's groups come from `utils/tracker.ts`. Status
 is derived from progress and dates (a task ending today is overdue, since
 end dates are exclusive); nothing extra is stored.
 
