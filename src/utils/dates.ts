@@ -3,6 +3,7 @@ import {
   differenceInCalendarDays,
   format,
   parseISO,
+  startOfWeek as startOfWeekDate,
 } from "date-fns"
 import type { Task } from "../types"
 
@@ -27,6 +28,11 @@ export function formatDisplayDate(date: string): string {
 
 export function todayString(): string {
   return toDateString(new Date())
+}
+
+// The Monday of the week that holds `date` (weeks run Monday to Sunday)
+export function startOfWeek(date: string): string {
+  return toDateString(startOfWeekDate(toDate(date), { weekStartsOn: 1 }))
 }
 
 // Whole days from `from` to `to` (negative if `to` is earlier)

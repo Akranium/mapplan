@@ -8,7 +8,7 @@
 | `src/utils/`      | Pure logic with tests: dates, timeline layout, drag, deps    |
 | `src/storage/`    | localStorage, JSON import/export, validation of unknown data |
 | `src/state/`      | `projectReducer`, `workspaceReducer`, `useHashRoute`         |
-| `src/pages/`      | `HomePage`, `ProjectPage`                                    |
+| `src/pages/`      | `HomePage`, `ProjectPage`, `TasksPage`                       |
 | `src/components/` | `Timeline`, `TaskList`, `TaskForm`, `Modal`, `AppHeader`, …  |
 
 `utils/` and `storage/` never import React. Logic goes there, with a
@@ -41,8 +41,14 @@
 
 ## Addresses
 
-`#/` is the homepage, `#/p/<id>` a project (`utils/route.ts`). Hash routing
-keeps Vercel config-free; don't add a router library.
+`#/` is the homepage, `#/p/<id>` a project, `#/p/<id>/t/<taskId>` a project
+with that task's form open, `#/tasks` the Tasks page
+(`utils/route.ts`). Hash routing keeps Vercel config-free; don't add a router
+library.
+
+The Tasks page's groups come from `utils/tracker.ts`. Status
+is derived from progress and dates (a task ending today is overdue, since
+end dates are exclusive); nothing extra is stored.
 
 ## TypeScript and style
 

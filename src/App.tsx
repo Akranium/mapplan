@@ -3,6 +3,7 @@ import { useEffect, useReducer, useState } from "react"
 import { sampleProject } from "./data/sampleProject"
 import HomePage from "./pages/HomePage"
 import ProjectPage from "./pages/ProjectPage"
+import TasksPage from "./pages/TasksPage"
 import { useHashRoute } from "./state/useHashRoute"
 import workspaceReducer from "./state/workspaceReducer"
 import { loadProjects, saveProjects } from "./storage/projectStorage"
@@ -11,6 +12,7 @@ import {
   saveSettings,
   type Theme,
 } from "./storage/settingsStorage"
+import type { Task } from "./types"
 import { HOME_HASH } from "./utils/route"
 
 function App() {
@@ -55,13 +57,17 @@ function App() {
   }, [missing])
 
   // The browser tab shows the project's name
-  const title = project ? `${project.name || "Untitled"} – Mapplan` : "Mapplan"
+  const title = project
+    ? `${project.name || "Untitled"} – Mapplan`
+    : route.page === "tasks"
+      ? "Tasks – Mapplan"
+      : "Mapplan"
   useEffect(() => {
     document.title = title
   }, [title])
 
   // Each page starts at the top
-  const pageKey = project?.id ?? "home"
+  const pageKey = project?.id ?? route.page
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pageKey])
@@ -71,8 +77,25 @@ function App() {
       <ProjectPage
         key={project.id} // a fresh page (zoom, pop-up) for each project
         project={project}
+        openTaskId={route.page === "project" ? route.taskId : undefined}
         dispatch={(action) =>
           dispatch({ type: "updateProject", id: project.id, action })
+        }
+        {...themeProps}
+      />
+    )
+  }
+
+  if (route.page === "tasks") {
+    return (
+      <TasksPage
+        projects={projects}
+        onTaskChange={(projectId: string, task: Task) =>
+          dispatch({
+            type: "updateProject",
+            id: projectId,
+            action: { type: "updateTask", task },
+          })
         }
         {...themeProps}
       />

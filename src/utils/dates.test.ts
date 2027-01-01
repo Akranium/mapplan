@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { Task } from "../types"
 import {
+  startOfWeek,
   addDays,
   daysBetween,
   formatDisplayDate,
@@ -85,5 +86,20 @@ describe("projectProgress", () => {
 
   it("is 0 for a project without tasks", () => {
     expect(projectProgress([])).toBe(0)
+  })
+})
+
+describe("startOfWeek", () => {
+  it("goes back to Monday", () => {
+    expect(startOfWeek("2026-12-25")).toBe("2026-12-21") // a Friday
+    expect(startOfWeek("2026-12-27")).toBe("2026-12-21") // Sunday
+  })
+
+  it("keeps a Monday", () => {
+    expect(startOfWeek("2026-12-21")).toBe("2026-12-21")
+  })
+
+  it("crosses a month and a year", () => {
+    expect(startOfWeek("2027-01-01")).toBe("2026-12-28")
   })
 })

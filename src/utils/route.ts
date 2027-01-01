@@ -1,14 +1,28 @@
 // The page to show, read from the part of the address after "#":
-//   #/          the homepage (also any address it doesn't recognise)
-//   #/p/<id>    one project
+//   #/                 the homepage (also any address it doesn't recognise)
+//   #/p/<id>           one project
+//   #/p/<id>/t/<id>    one project, with a task's edit form open
+//   #/tasks            all tasks
 // Using the "#" part needs no server setup: Vercel always serves index.html.
-export type Route = { page: "home" } | { page: "project"; projectId: string }
+export type Route =
+  | { page: "home" }
+  | { page: "project"; projectId: string; taskId?: string }
+  | { page: "tasks" }
 
 export function parseRoute(hash: string): Route {
-  const match = /^#\/p\/(.+)$/.exec(hash)
+  if (hash === "#/tasks") return { page: "tasks" }
+
+  // Ids are encoded, so a "/" inside one can't be mistaken for a separator
+  const match = /^#\/p\/([^/]+)(?:\/t\/([^/]+))?$/.exec(hash)
   if (match) {
     try {
-      return { page: "project", projectId: decodeURIComponent(match[1]) }
+      const projectId = decodeURIComponent(match[1])
+      if (match[2] === undefined) return { page: "project", projectId }
+      return {
+        page: "project",
+        projectId,
+        taskId: decodeURIComponent(match[2]),
+      }
     } catch {
       // Malformed % escapes: fall through to the homepage
     }
@@ -17,7 +31,9 @@ export function parseRoute(hash: string): Route {
 }
 
 export const HOME_HASH = "#/"
+export const TASKS_HASH = "#/tasks"
 
-export function projectHash(projectId: string): string {
-  return `#/p/${encodeURIComponent(projectId)}`
+export function projectHash(projectId: string, taskId?: string): string {
+  const base = `#/p/${encodeURIComponent(projectId)}`
+  return taskId === undefined ? base : `${base}/t/${encodeURIComponent(taskId)}`
 }

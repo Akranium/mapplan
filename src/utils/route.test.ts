@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { parseRoute, projectHash } from "./route"
+import { parseRoute, projectHash, TASKS_HASH } from "./route"
 
 describe("parseRoute", () => {
   it("reads the homepage", () => {
@@ -14,10 +14,24 @@ describe("parseRoute", () => {
     })
   })
 
+  it("reads a task inside a project", () => {
+    expect(parseRoute("#/p/abc/t/task-1")).toEqual({
+      page: "project",
+      projectId: "abc",
+      taskId: "task-1",
+    })
+  })
+
+  it("reads the tasks page", () => {
+    expect(parseRoute(TASKS_HASH)).toEqual({ page: "tasks" })
+  })
+
   it("goes home for addresses it doesn't know", () => {
     expect(parseRoute("#/settings")).toEqual({ page: "home" })
     expect(parseRoute("#/p/")).toEqual({ page: "home" })
     expect(parseRoute("#/p/%E0%A4%A")).toEqual({ page: "home" })
+    expect(parseRoute("#/p/abc/t/")).toEqual({ page: "home" })
+    expect(parseRoute("#/tasks/month")).toEqual({ page: "home" })
   })
 })
 
@@ -28,5 +42,10 @@ describe("projectHash", () => {
       page: "project",
       projectId: id,
     })
+  })
+
+  it("round-trips a task id too", () => {
+    const route = parseRoute(projectHash("p/1", "t 2"))
+    expect(route).toEqual({ page: "project", projectId: "p/1", taskId: "t 2" })
   })
 })

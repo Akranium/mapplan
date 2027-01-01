@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import AppHeader from "../components/AppHeader"
 import TaskList from "../components/TaskList"
 import TaskForm from "../components/TaskForm"
@@ -9,12 +9,14 @@ import type { ProjectAction } from "../state/projectReducer"
 import { exportProject } from "../storage/fileTransfer"
 import type { Theme } from "../storage/settingsStorage"
 import type { Project } from "../types"
-import { HOME_HASH } from "../utils/route"
+import { HOME_HASH, projectHash } from "../utils/route"
 import type { Zoom } from "../utils/timeline"
 
 type ProjectPageProps = {
   project: Project
   dispatch: (action: ProjectAction) => void
+  // From a task link (the Tasks page): open that task's edit form
+  openTaskId?: string
   theme: Theme
   onThemeChange: (theme: Theme) => void
 }
@@ -25,10 +27,16 @@ type FormState = { mode: "add" } | { mode: "edit"; taskId: string } | null
 function ProjectPage({
   project,
   dispatch,
+  openTaskId,
   theme,
   onThemeChange,
 }: ProjectPageProps) {
-  const [form, setForm] = useState<FormState>(null)
+  // A task link opens the page with that task's form already open
+  const [form, setForm] = useState<FormState>(() =>
+    openTaskId && project.tasks.some((t) => t.id === openTaskId)
+      ? { mode: "edit", taskId: openTaskId }
+      : null,
+  )
   const [zoom, setZoom] = useState<Zoom>("week")
 
   // Look the task up from state, so the form always edits the current version
@@ -36,6 +44,12 @@ function ProjectPage({
     form?.mode === "edit"
       ? project.tasks.find((t) => t.id === form.taskId)
       : undefined
+
+  // Then drop the task from the address, so closing the form doesn't leave
+  // it there to open again. replace() keeps the back button simple.
+  useEffect(() => {
+    if (openTaskId) window.location.replace(projectHash(project.id))
+  }, [openTaskId, project.id])
 
   const openEdit = (taskId: string) => setForm({ mode: "edit", taskId })
   const closeForm = () => setForm(null)
